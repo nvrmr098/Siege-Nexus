@@ -10,13 +10,13 @@ export const FACTIONS = {
 
 // cap per level, production per second, defense multiplier, link slots per level
 export const BTYPES = {
-  barracks: { name: 'Barracks', cap: [24, 42, 64, 80], prod: [0.95, 1.3, 1.7, 2.0], def: 1.0, desc: 'Trains infantry. Upgrade for more troops and routes.' },
-  tower: { name: 'Watchtower', cap: [16, 24, 32, 40], prod: [0.35, 0.45, 0.55, 0.65], def: 1.2, range: [4.2, 4.8, 5.4, 5.8], fire: [1.3, 1.1, 0.95, 0.82], desc: 'Shoots enemy troops inside its range ring.' },
-  factory: { name: 'Factory', cap: [24, 40, 56, 70], prod: [0.8, 1.05, 1.35, 1.6], def: 1.1, desc: 'Builds tanks. Slow, armored and hit harder on capture.' },
-  mine: { name: 'Gold Mine', cap: [16, 24, 32, 40], prod: [0.45, 0.55, 0.65, 0.75], def: 1.0, desc: 'Boosts all your production by 15% and earns bonus gold.' },
-  fortress: { name: 'Fortress', cap: [60, 80, 100, 120], prod: [1.25, 1.5, 1.8, 2.1], def: 1.45, range: [3.6, 4, 4.4, 4.8], fire: [1.4, 1.2, 1.0, 0.9], desc: 'Massive walls. Attackers need 45% more troops.' },
-  artillery: { name: 'Artillery', cap: [18, 26, 34, 40], prod: [0.35, 0.45, 0.55, 0.6], def: 1.1, range: [10, 11, 12, 13], fire: [7.5, 6.5, 5.5, 5], desc: 'Shells the nearest enemy building from long range.' },
-  titan: { name: 'Titan Citadel', cap: [400, 400, 400, 400], prod: [2.2, 2.2, 2.2, 2.2], def: 1.35, range: [5.5, 5.5, 5.5, 5.5], fire: [0.45, 0.45, 0.45, 0.45], desc: 'A walking fortress. Bombards everything nearby.' },
+  barracks: { name: 'Barracks', cap: [24, 42, 64, 80], prod: [1.425, 1.95, 2.55, 3], def: 1.0, desc: 'Trains infantry. Upgrade for more troops and routes.' },
+  tower: { name: 'Watchtower', cap: [16, 24, 32, 40], prod: [0.525, 0.675, 0.825, 0.975], def: 1.2, range: [4.2, 4.8, 5.4, 5.8], fire: [0.95, 0.8, 0.68, 0.58], desc: 'Shoots enemy troops inside its range ring.' },
+  factory: { name: 'Factory', cap: [24, 40, 56, 70], prod: [1.2, 1.575, 2.025, 2.4], def: 1.1, desc: 'Builds tanks. Slow, armored and hit harder on capture.' },
+  mine: { name: 'Gold Mine', cap: [16, 24, 32, 40], prod: [0.675, 0.825, 0.975, 1.125], def: 1.0, desc: 'Boosts all your production by 15% and earns bonus gold.' },
+  fortress: { name: 'Fortress', cap: [60, 80, 100, 120], prod: [1.875, 2.25, 2.7, 3.15], def: 1.45, range: [3.6, 4, 4.4, 4.8], fire: [1.05, 0.9, 0.78, 0.7], desc: 'Massive walls. Attackers need 45% more troops.' },
+  artillery: { name: 'Artillery', cap: [18, 26, 34, 40], prod: [0.525, 0.675, 0.825, 0.9], def: 1.1, range: [10, 11, 12, 13], fire: [7.5, 6.5, 5.5, 5], desc: 'Shells the nearest enemy building from long range.' },
+  titan: { name: 'Titan Citadel', cap: [400, 400, 400, 400], prod: [3.3, 3.3, 3.3, 3.3], def: 1.35, range: [5.5, 5.5, 5.5, 5.5], fire: [0.45, 0.45, 0.45, 0.45], desc: 'A walking fortress. Bombards everything nearby.' },
 };
 export const UPGRADE_COST = [12, 22, 34];
 export const MAX_LEVEL = 3; // index 0..3 (shown as 1..4)
@@ -44,10 +44,10 @@ export const WEATHER = {
 };
 
 export const MECH_TIPS = {
-  routes: { title: 'Living Routes', text: 'Drag from your building to a connected one to open a route. Troops stream along it. Swipe across a route to cut it. Tap a broken bridge to rebuild it.' },
-  commander: { title: 'Your Commander', text: 'Tap the ground to move your commander. Buildings inside the golden aura produce 40% faster and send stronger troops.' },
+  routes: { title: 'Open Routes', text: 'Drag from your building to any building to open a route. Troops stream along it. Upgrading adds more routes and faster sending. Swipe across a route to cut it.' },
+  commander: { title: 'Your Commander', text: 'Tap the ground to move your commander. Your buildings in the golden aura produce x2. Enemy buildings in it are under siege: 40% weaker defense and their towers stop firing.' },
   weather: { title: 'Weather Shifts', text: 'Weather changes during battle. Fog hides enemy numbers unless your commander is close.' },
-  tunnels: { title: 'Tunnels', text: 'Dashed routes run underground. Troops in tunnels move faster and towers cannot shoot them.' },
+  tunnels: { title: 'Tunnels', text: 'Dashed tunnels connect distant buildings. Routes through a tunnel are faster and towers cannot shoot troops underground.' },
   merge: { title: 'Merge Troops', text: 'A building that receives reinforcements from another one sends merged elite units: double strength, half tower damage.' },
   evolve: { title: 'Evolving Buildings', text: 'Hold a building for 40 seconds and it evolves one level for free. Capture evolved enemy buildings to keep their upgrades.' },
   night: { title: 'Lights Out', text: 'At night, tap your building and switch its lights off. The enemy cannot see its strength, but it produces 30% slower.' },

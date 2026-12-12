@@ -227,7 +227,7 @@ function renderSel() {
   if (!b) return;
   const own = b.owner === 'player', def = BTYPES[b.type];
   const hidden = sim.hiddenForPlayer(b);
-  const key = [b.owner, b.level, b.type, Math.floor(b.count), b.links.length, b.lightsOff, sim.weather].join('|');
+  const key = [b.owner, b.level, b.type, Math.floor(b.count), b.links.length, b.lightsOff, sim.weather, sim.inAura(b)].join('|');
   if (p && p.dataset.key === key) return;
   if (!p) { p = document.createElement('div'); p.id = 'selp'; p.className = 'panel selpanel'; document.body.appendChild(p); }
   p.dataset.key = key;
@@ -235,7 +235,7 @@ function renderSel() {
   const canUp = own && b.level < 3 && b.type !== 'titan';
   const cost = canUp ? UPGRADE_COST[b.level] : 0;
   p.innerHTML = `<div class="row"><div><b style="color:${R.css[b.owner]}">${def.name}</b> <span style="color:var(--dim);font-size:12px;font-weight:800">LV ${b.level + 1}${b.evolved ? ' ' + '★'.repeat(b.evolved) : ''} · ${b.owner === 'neutral' ? 'Neutral' : FACTIONS[b.owner === 'player' ? 'player' : b.owner].name}</span></div><span class="h" style="font-size:16px">${hidden ? '?' : Math.floor(b.count)}<span style="color:var(--dim);font-size:12px">/${def.cap[b.level]}</span></span></div>
-    <p>${def.desc}</p>
+    <p>${def.desc}${own ? ` Routes ${b.links.length}/${sim.maxLinks(b)} · ${(def.prod[b.level] * 60).toFixed(0)} troops/min${sim.inAura(b) ? ' (x2 commander)' : ''}.` : (sim.sieged(b) ? ' Under siege: 40% weaker, towers silenced.' : '')}${canUp ? `<br><b style="font-size:12px;color:#ffd15a">Next level: ${(def.prod[b.level + 1] * 60).toFixed(0)} troops/min, ${Math.min(4, sim.maxLinks(b) + 1)} routes, +25% sending speed, cap ${def.cap[b.level + 1]}.</b>` : ''}</p>
     ${own ? `<div class="row" style="gap:8px">
       ${canUp ? `<button class="btn small ${b.count >= cost ? '' : 'disabled'}" id="sUp" style="flex:1">${I('up')} UPGRADE · ${cost}</button>` : `<button class="btn small disabled" style="flex:1">MAX LEVEL</button>`}
       ${b.links.length ? `<button class="btn small ghost" id="sCut">${I('cut')} CUT</button>` : ''}
@@ -472,7 +472,7 @@ canvas.addEventListener('pointermove', e => {
   if (B.drag) {
     B.drag.to = { x: p.x, z: p.z };
     const { b } = R.buildingAt(e.clientX, e.clientY, sim);
-    const ok = b && b.id !== B.drag.from.id && sim.usable(sim.road(B.drag.from.id, b.id));
+    const ok = b && b.id !== B.drag.from.id && sim.canLink(B.drag.from.id, b.id);
     B.drag.target = ok ? b : null; B.drag.valid = !!ok;
     if (ok) B.drag.to = { x: b.x, z: b.z };
   } else if (B.swipe) {
@@ -501,7 +501,7 @@ const endPointer = e => {
     const d = B.drag; B.drag = null;
     if (d.valid && d.target) { if (sim.addLink('player', d.from.id, d.target.id)) { A.sfx('link'); vib(12); if (B.tutorial === 1) B.tutorial = 2; } }
     else if (tap) { B.sel = B.sel === d.from.id ? null : d.from.id; if (B.sel == null) clearSel(); else { A.sfx('click'); renderSel(); } }
-    else if (b && b.id !== d.from.id) { A.sfx('error'); setHint('No road connects these buildings'); setTimeout(() => setHint(null), 1500); }
+    else if (b && b.id !== d.from.id) { A.sfx('error'); setHint('That route is blocked by cracked ice'); setTimeout(() => setHint(null), 1500); }
     return;
   }
   if (B.swipe) {
@@ -562,7 +562,7 @@ function loop(now) {
   R.render();
   B.hudT -= dt; if (B.hudT <= 0) { B.hudT = 0.2; updateHud(); }
   if (B.tutorial && !B.paused && !B.ended) {
-    const msg = B.tutorial === 1 ? 'Drag from your blue base to a connected building' : B.tutorial === 2 && sim.time > 8 ? 'Tap the ground to move your commander' : null;
+    const msg = B.tutorial === 1 ? 'Drag from your blue base to any building' : B.tutorial === 2 && sim.time > 6 ? 'Tap near a building to move your commander (x2 or SIEGE)' : null;
     if (msg !== B.tmsg) { B.tmsg = msg; setHint(msg); }
     if (B.tutorial === 3 || sim.time > 60) { B.tutorial = 0; setHint(null); }
   }

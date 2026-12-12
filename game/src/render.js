@@ -283,11 +283,11 @@ export class Renderer {
       const x = (R() - 0.5) * 40, z = (R() - 0.5) * 50;
       const ex = Math.abs(x) - 10.6, ez = Math.abs(z) - 16.6, e = Math.max(ex, ez);
       if (P.sea !== 'dunes' && e > 0.8) continue; // in water
-      const inside = e < -0.4;
-      if (inside && R() > 0.3) continue;
-      const sd = segDist(x, z); if (sd < (inside ? 1.15 : 0.9)) continue;
+      const inside = e < -1.2;
+      if (inside && R() > 0.14) continue;
+      const sd = segDist(x, z); if (sd < (inside ? 1.4 : 0.9)) continue;
       let k = kinds[Math.floor(R() * kinds.length)];
-      if (inside && ['crate', 'barrel', 'tire', 'snowman', 'lamp'].includes(k) && R() < 0.5) k = kinds[0];
+      if (inside) { const small = kinds.filter(q => ['rock', 'crate', 'barrel', 'tire', 'crystal', 'snowman'].includes(q)); k = small[Math.floor(R() * small.length)] || 'rock'; }
       if (!inside) k = R() < 0.7 ? kinds[0] : kinds[Math.floor(R() * Math.min(3, kinds.length))];
       per[k].push([x, this.groundY(x, z), z, 0.7 + R() * 0.7, R() * 6.28]);
     }
@@ -477,12 +477,12 @@ export class Renderer {
       const hidden = sim.hiddenForPlayer(b);
       const txt = hidden ? '?' : String(Math.floor(b.count));
       if (txt !== v.lastText) { v.nEl.textContent = txt; v.lastText = txt; }
-      const maxL = sim.maxLinks(b); const pips = b.owner === 'neutral' ? '' : `${maxL}:${b.links.length}:${b.level}:${b.evolved}`;
+      const maxL = sim.maxLinks(b); const boost = b.owner === 'player' && sim.inAura(b), siege = sim.sieged(b); const pips = (b.owner === 'neutral' ? '' : `${maxL}:${b.links.length}:${b.level}:${b.evolved}`) + boost + siege;
       if (pips !== v.lastPips) {
         v.lastPips = pips; let h = '';
         if (b.owner !== 'neutral') for (let k = 0; k < maxL; k++) h += `<i class="${k < b.links.length ? 'on' : ''}"></i>`;
         v.pEl.innerHTML = h;
-        v.iEl.innerHTML = (b.evolved ? '<span class="ev">' + '★'.repeat(b.evolved) + '</span>' : '');
+        v.iEl.innerHTML = (b.evolved ? '<span class="ev">' + '★'.repeat(b.evolved) + '</span>' : '') + (boost ? '<span class="bx">x2</span>' : '') + (siege ? '<span class="sg">SIEGE</span>' : '');
       }
       v.el.classList.toggle('dark', !!b.lightsOff);
       v.el.classList.toggle('boss', !!b.boss);
@@ -541,8 +541,11 @@ export class Renderer {
         const off = 0.0;
         m.position.set((b.x + B.x) / 2, 0.09, (b.z + B.z) / 2); m.rotation.y = Math.atan2(dx, dz) + Math.PI; m.renderOrder = 6;
         m.userData.own = true; this.scene.add(m);
-        const under = new THREE.Mesh(new THREE.PlaneGeometry(1.0, L).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: this.colors[b.owner], transparent: true, opacity: 0.55, depthWrite: false }));
-        under.position.y = -0.03; m.add(under);
+        const rt = tex(this.pal.road).clone(); rt.needsUpdate = true; rt.wrapS = rt.wrapT = THREE.RepeatWrapping; rt.repeat.set(1, L / 2.2);
+        const under = new THREE.Mesh(new THREE.PlaneGeometry(1.05, L).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: rt, roughness: 0.85, transparent: true, depthWrite: false }));
+        under.position.y = -0.065; under.receiveShadow = true; under.renderOrder = 4; m.add(under);
+        const edge = new THREE.Mesh(new THREE.PlaneGeometry(1.15, L).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: this.colors[b.owner], transparent: true, opacity: 0.45, depthWrite: false }));
+        edge.position.y = -0.07; edge.renderOrder = 3; m.add(edge);
         lv = { m, owner: b.owner, t, L }; this.links.set(key, lv);
         lv.born = this.time;
       }

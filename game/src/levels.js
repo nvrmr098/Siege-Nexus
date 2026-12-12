@@ -69,7 +69,7 @@ export function genLevel(L, mode = 'campaign', extraSeed = 0) {
   const tier = camp ? L : Math.min(100, 20 + L * 4); // overall difficulty tier
   const enemies = W.enemies.slice();
   const nEnemy = enemies.length;
-  const count = Math.min(21, 8 + Math.floor(inW / 3) + nEnemy * 2 + (boss ? 1 : 0));
+  const count = Math.min(20, 5 + Math.floor(inW / 2.5) + nEnemy * 2 + (boss ? 1 : 0) + Math.floor(world * 0.6));
 
   const pAnchor = [0, 12.8];
   const eAnchors = nEnemy === 1 ? [[0, -12.8]] : nEnemy === 2 ? [[-6.2, -12.4], [6.2, -12.4]] : [[-6.6, -12.6], [6.6, -12.6], [0, -5.6]];
@@ -148,7 +148,7 @@ export function genLevel(L, mode = 'campaign', extraSeed = 0) {
   const gemR = boss === 'finale' ? 60 : boss ? 25 : (tier % 5 === 0 ? 5 : 0);
   return {
     L, mode, world, name, boss, tier, nodes, roads, factions: enemies, weather, hazard: W.hazard,
-    par: 70 + nodes.length * 9 + (boss ? 60 : 0), mech, reward: { gold: goldR, gems: gemR },
+    par: 45 + nodes.length * 6 + (boss ? 40 : 0), mech, reward: { gold: goldR, gems: gemR },
     nightmare: mode === 'nightmare',
   };
 }

@@ -19,21 +19,20 @@ Landing page: `docs/index.html` (enable GitHub Pages from the `docs` folder to h
 
 | Action | How |
 |---|---|
-| Open a route | Drag from your building to a building connected by a road |
+| Open a route | Drag from your building to any building. Each upgrade level adds one more route (up to 4) |
 | Cut a route | Swipe across it, or tap the building and press Cut |
-| Upgrade | Tap your building and press Upgrade (costs troops) |
-| Move commander | Tap the ground. Buildings in the golden aura produce 40% faster and send stronger troops |
+| Upgrade | Tap your building and press Upgrade (costs troops): more troops per second, one more route, 25% faster sending, higher cap |
+| Move commander | Tap the ground. Your buildings in the golden aura produce x2. Enemy buildings in it are under siege: 40% weaker defense and their towers stop firing |
 | Ability | Tap the round button, then the target |
-| Repair a bridge | Tap the wrench icon (12 troops from a connected building you own) |
 | Zoom | Pinch with two fingers |
 
-You win when no enemy building is left. Stars: win, win under the par time, lose no building.
+You win when no enemy building is left. A level takes about 1 to 2 minutes. Stars: win, win under the par time, lose no building.
 
 ## What's inside
 
 - **100 campaign levels** in 5 worlds of 20 levels: Verdant Frontier, Scorchwind Canyon, Frostfall Expanse, Cinder Throne and Neon Bastion.
 - **No easy start:** level 1 already faces an enemy with about 1.5x your troops that holds part of the map. Difficulty setting: Medium (default), Hard, Brutal.
-- **Signature mechanics:** living routes with broken bridges, desert tunnels and cracking ice, a commander with an aura, weather that changes mid-battle (fog, sandstorm, blizzard, thunderstorm, night), merged elite troops, evolving buildings, lights-out ambushes at night.
+- **Signature mechanics:** free routes between any buildings, desert tunnels, ice that cracks under active routes, a commander whose aura doubles your production and besieges enemy buildings, weather that changes mid-battle (fog, sandstorm, blizzard, thunderstorm, night), merged elite troops, evolving buildings, lights-out ambushes at night.
 - **Bosses:** a Titan Citadel every 10th level and a faction leader with artillery at the end of every world.
 - **Factions:** Iron Legion, Ember Order and Frost Clan. Worlds 4 and 5 put two or three factions on the map at once.
 - **Buildings:** barracks, watchtowers, tank factories, gold mines, fortresses, artillery and the Titan.

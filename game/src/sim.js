@@ -2,8 +2,9 @@
 import { BTYPES, UPGRADE_COST, DIFFICULTY, COMMANDERS } from './data.js';
 import { rng } from './levels.js';
 
-const SPEED = { inf: 1.65, elite: 1.55, tank: 1.15 };
-const FLOW = 1.7; // units per second per route
+const SPEED = { inf: 2.5, elite: 2.35, tank: 1.75 };
+const FLOW = 2.6; // units per second per route at level 1 (+25% per level)
+const AI_RANGE = 10.5; // how far the AI looks for targets
 const VALUE = { barracks: 1, tower: 1.1, factory: 1.3, mine: 1.45, fortress: 1.6, artillery: 1.25, titan: 3 };
 
 export class Sim {
@@ -20,9 +21,10 @@ export class Sim {
       links: [], emitT: {}, fireT: 0.5 + this.R(), disabledUntil: 0, shieldUntil: 0, frozenUntil: 0, heldSince: 0,
       lightsOff: false, lastFed: -99, evolved: 0,
     }));
-    this.roads = level.roads.map(r => {
+    // Routes are free: any building can link to any other. Pre-built tunnels are the only fixed paths.
+    this.roads = level.roads.filter(r => r.tunnel).map((r, i) => {
       const A = this.buildings[r.a], B = this.buildings[r.b];
-      return { id: r.id, a: r.a, b: r.b, len: Math.hypot(A.x - B.x, A.z - B.z), tunnel: !!r.tunnel, broken: !!r.broken, crackedUntil: 0 };
+      return { id: i, a: r.a, b: r.b, len: Math.hypot(A.x - B.x, A.z - B.z), tunnel: true, broken: false, crackedUntil: 0 };
     });
     this.roadMap = new Map();
     this.roads.forEach(r => { this.roadMap.set(r.a + ':' + r.b, r); this.roadMap.set(r.b + ':' + r.a, r); });
@@ -50,25 +52,32 @@ export class Sim {
   }
 
   // ---------- helpers ----------
-  road(a, b) { return this.roadMap.get(a + ':' + b); }
-  usable(r) { return r && !r.broken && r.crackedUntil <= this.time; }
-  neighbors(b) {
-    const out = [];
-    for (const r of this.roads) {
-      if (!this.usable(r)) continue;
-      if (r.a === b.id) out.push(this.buildings[r.b]); else if (r.b === b.id) out.push(this.buildings[r.a]);
-    }
-    return out;
+  road(a, b) {
+    let r = this.roadMap.get(a + ':' + b);
+    if (r || a === b || !this.buildings[a] || !this.buildings[b]) return r;
+    const A = this.buildings[a], B = this.buildings[b];
+    r = { id: this.roads.length, a: Math.min(a, b), b: Math.max(a, b), len: Math.hypot(A.x - B.x, A.z - B.z), tunnel: false, broken: false, crackedUntil: 0, dynamic: true };
+    this.roads.push(r); this.roadMap.set(a + ':' + b, r); this.roadMap.set(b + ':' + a, r);
+    return r;
   }
+  usable(r) { return r && !r.broken && r.crackedUntil <= this.time; }
+  dist(a, b) { return Math.hypot(a.x - b.x, a.z - b.z); }
+  neighbors(b) { // buildings the AI considers: everything in range, at least the 4 nearest
+    const others = this.buildings.filter(o => o !== b).sort((p, q) => this.dist(b, p) - this.dist(b, q));
+    return others.filter((o, i) => (i < 4 || this.dist(b, o) <= AI_RANGE) && this.usable(this.road(b.id, o.id)));
+  }
+  canLink(a, b) { return a !== b && this.usable(this.road(a, b)); }
   cap(b) { return BTYPES[b.type].cap[b.level]; }
-  maxLinks(b) { return b.type === 'titan' ? 4 : Math.min(3, b.level + 1 + (b.type === 'fortress' ? 1 : 0)); }
+  maxLinks(b) { return b.type === 'titan' ? 4 : Math.min(4, b.level + 1 + (b.type === 'fortress' ? 1 : 0)); }
+  sieged(b) { return b.owner !== 'player' && b.owner !== 'neutral' && this.inAura(b); }
   inAura(b) { return Math.hypot(b.x - this.cmd.x, b.z - this.cmd.z) <= this.auraR; }
   atkMult(f) {
     if (f === 'player') return 1 + 0.04 * this.up.atk;
     return (this.level.nightmare ? 1.12 : 1) * (1 + this.level.tier * 0.0015);
   }
-  defMult(b) {
+  defMult(b, attacker) {
     let d = BTYPES[b.type].def;
+    if (attacker === 'player' && b.owner !== 'player' && this.inAura(b)) d *= 0.6; // commander siege
     if (b.owner === 'player') d *= 1 + 0.05 * this.up.def;
     if (b.evolved) d *= 1 + 0.08 * b.evolved;
     return d;
@@ -205,7 +214,7 @@ export class Sim {
       if (this.hazT <= 0) {
         if (hz === 'ice') {
           this.hazT = 20 + this.R() * 8;
-          const rs = this.roads.filter(r => !r.tunnel && !r.broken && r.a !== 0 && r.b !== 0);
+          const used = new Set(); for (const b of this.buildings) for (const to of b.links) used.add(this.road(b.id, to)); const rs = [...used].filter(r => r && !r.tunnel);
           if (rs.length) {
             const r = rs[Math.floor(this.R() * rs.length)]; r.crackedUntil = T + 12;
             this.cutLink(r.a, r.b); this.cutLink(r.b, r.a);
@@ -221,7 +230,7 @@ export class Sim {
     }
     // commander
     const c = this.cmd, dx = c.tx - c.x, dz = c.tz - c.z, dd = Math.hypot(dx, dz);
-    if (dd > 0.05) { const s = Math.min(dd, 3.8 * dt); c.x += dx / dd * s; c.z += dz / dd * s; c.moving = true; } else c.moving = false;
+    if (dd > 0.05) { const s = Math.min(dd, 6.5 * dt); c.x += dx / dd * s; c.z += dz / dd * s; c.moving = true; } else c.moving = false;
     if (c.cdLeft > 0) c.cdLeft = Math.max(0, c.cdLeft - dt);
 
     // production, emission, towers
@@ -232,7 +241,7 @@ export class Sim {
       if (b.owner !== 'neutral' && !frozen) {
         const cap = def.cap[b.level];
         let rate = def.prod[b.level] * pm[b.owner];
-        if (b.owner === 'player' && this.inAura(b)) rate *= 1.4;
+        if (b.owner === 'player' && this.inAura(b)) rate *= 2;
         if (b.lightsOff) rate *= 0.7;
         if (b.evolved) rate *= 1 + 0.1 * b.evolved;
         if (b.count < cap) b.count = Math.min(cap, b.count + rate * dt);
@@ -250,7 +259,7 @@ export class Sim {
         for (const to of b.links.slice()) {
           const r = this.road(b.id, to);
           if (!this.usable(r)) { this.cutLink(b.id, to); continue; }
-          b.emitT[to] = (b.emitT[to] || 0) + dt * FLOW * rally * (1 + Math.min(1.5, b.count / BTYPES[b.type].cap[b.level]));
+          b.emitT[to] = (b.emitT[to] || 0) + dt * FLOW * (1 + 0.25 * b.level) * rally * (1 + Math.min(1, b.count / BTYPES[b.type].cap[b.level]));
           const isTank = b.type === 'factory';
           const elite = this.mergeOn && !isTank && T - b.lastFed < 2.5;
           const cost = isTank ? 3 : elite ? 2 : 1;
@@ -263,7 +272,7 @@ export class Sim {
         }
       }
       // towers / fortress / titan shoot troops
-      if (def.fire && b.type !== 'artillery' && b.owner !== 'neutral' && b.disabledUntil <= T && !frozen) {
+      if (def.fire && b.type !== 'artillery' && b.owner !== 'neutral' && b.disabledUntil <= T && !frozen && !this.sieged(b)) {
         b.fireT -= dt;
         if (b.fireT <= 0) {
           let range = def.range[b.level]; if (this.weather === 'sandstorm') range *= 0.6;
@@ -286,7 +295,7 @@ export class Sim {
         }
       }
       // artillery and titan shells on buildings
-      if ((b.type === 'artillery' || b.type === 'titan') && b.owner !== 'neutral' && b.disabledUntil <= T && !frozen) {
+      if ((b.type === 'artillery' || b.type === 'titan') && b.owner !== 'neutral' && b.disabledUntil <= T && !frozen && !this.sieged(b)) {
         b.shellT = (b.shellT ?? 3) - dt;
         if (b.shellT <= 0) {
           const range = b.type === 'titan' ? 9.5 : def.range[b.level];
@@ -348,8 +357,7 @@ export class Sim {
     let atk = this.atkMult(b.owner);
     if (kind === 'tank') atk *= 1.25 * (b.owner === 'player' ? 1 + 0.06 * this.up.tank : 1);
     if (kind === 'elite') atk *= 1.15;
-    if (b.owner === 'player' && this.inAura(b)) atk *= 1.25;
-    const t = { id: this.tid++, owner: b.owner, power, atk, road: r.id, dir: r.a === b.id ? 1 : -1, d: 0, from: b.id, to, kind, alive: true, frozenUntil: 0, lane: (this.tid % 3) - 1 };
+        const t = { id: this.tid++, owner: b.owner, power, atk, road: r.id, dir: r.a === b.id ? 1 : -1, d: 0, from: b.id, to, kind, alive: true, frozenUntil: 0, lane: (this.tid % 3) - 1 };
     this.troops.push(t);
     if (b.owner === 'player') this.stats.sent += power;
   }
@@ -362,7 +370,7 @@ export class Sim {
       return;
     }
     if (b.shieldUntil > this.time) { this.emit('blocked', { id: b.id }); return; }
-    const dmg = t.power * t.atk / this.defMult(b);
+    const dmg = t.power * t.atk / this.defMult(b, t.owner);
     b.count -= dmg;
     this.emit('hit', { id: b.id, owner: t.owner });
     if (b.count < 0) this.capture(b, t.owner, -b.count);
