@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Siege Nexus</title>
+<meta name="claude:search" content="Landing page for Siege Nexus, a 3D real-time strategy game for Android where you capture every building on the map by opening troop routes between them. It shows the intro video in a phone frame, the five worlds, the game's features and how to install the APK. Dark cinematic game website in blue and gold, similar to a mobile game store page.">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/russo-one@5.0.18/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/exo-2@5.0.18/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/exo-2@5.0.18/700.css">
+<style>
+:root{color-scheme:dark;--bg:#060a17;--bg2:#0d1630;--ink:#eaf1ff;--dim:#9fb0d4;--blue:#3d8bff;--gold:#ffc233;--red:#ff4b4b;--edge:rgba(140,185,255,.18)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 'Exo 2',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.h{font-family:'Russo One','Exo 2',sans-serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,48px)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:'Russo One',system-ui,sans-serif;font-size:18px;text-decoration:none;color:#2a1600;padding:16px 26px;border-radius:16px;background:linear-gradient(180deg,#ffe36b,#ffb82e 55%,#ff9a1a);box-shadow:0 5px 0 #a65a00,0 12px 30px rgba(255,150,30,.35);min-height:44px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a65a00}
+.btn.ghost{color:var(--ink);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1.5px rgba(140,185,255,.4)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:10;background:rgba(6,10,23,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--edge)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:12px}
+nav .brand{display:flex;align-items:center;gap:10px;font-family:'Russo One',system-ui,sans-serif;font-size:20px;text-decoration:none}
+nav .brand img{width:38px;height:38px;border-radius:10px}
+nav .links{display:flex;gap:22px;font-weight:700;color:var(--dim)}
+nav .links a{text-decoration:none}
+nav .btn{font-size:14px;padding:10px 16px}
+@media(max-width:760px){nav .links{display:none}}
+</style>
+<nav><div class="wrap"><a class="brand" href="#top"><img src="img/icon.png" alt="">Siege Nexus</a>
+<div class="links"><a href="#play">How it plays</a><a href="#worlds">Worlds</a><a href="#features">Features</a><a href="#install">Install</a></div>
+<a class="btn" href="https://github.com/nvrmr098/Siege_Nexus/releases/latest">Download APK</a></div></nav>
+
+<style>
+.hero{position:relative;overflow:hidden;background:radial-gradient(70% 60% at 75% 40%,rgba(61,139,255,.35),transparent 70%),radial-gradient(50% 50% at 10% 90%,rgba(255,154,26,.18),transparent 70%),linear-gradient(180deg,#081230,var(--bg))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:70px}
+.logo .l1{font-family:'Russo One',system-ui,sans-serif;font-size:clamp(64px,10vw,118px);line-height:.88;background:linear-gradient(180deg,#fff,#cfe2ff 40%,#5f9cff 62%,#2a5fd6);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 0 #0b2a78) drop-shadow(0 0 28px rgba(61,139,255,.5))}
+.logo .l2{font-family:'Russo One',system-ui,sans-serif;font-size:clamp(66px,10.5vw,124px);line-height:.95;letter-spacing:.08em;background:linear-gradient(180deg,#fff7c2,#ffd24a 45%,#ff8a1f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 0 #7a3300) drop-shadow(0 0 30px rgba(255,160,40,.5))}
+.hero p.lead{font-size:20px;color:#c9d7f5;max-width:34em;margin:22px 0 28px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:34px}
+.stats b{display:block;font-family:'Russo One',system-ui,sans-serif;font-size:34px;color:var(--gold)}
+.stats span{color:var(--dim);font-size:14px;font-weight:700}
+.phone{justify-self:center;width:min(100%,330px);aspect-ratio:9/19.5;border-radius:44px;padding:12px;background:linear-gradient(160deg,#2a3555,#0b1020);box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.08),0 0 80px rgba(61,139,255,.35);position:relative}
+.phone video,.phone img{width:100%;height:100%;object-fit:cover;border-radius:34px;display:block;background:#000}
+.phone .sound{position:absolute;bottom:26px;right:26px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;cursor:pointer}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);text-align:center}.hero .cta,.stats{justify-content:center}.hero p.lead{margin-inline:auto}}
+</style>
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <div class="logo"><div class="l1">SIEGE</div><div class="l2">NEXUS</div></div>
+    <p class="lead">Open troop routes between buildings, steer your commander through the battle and capture every last tower. A real-time strategy game for Android with 3D worlds, changing weather and enemies that fight back from the first second.</p>
+    <div class="cta"><a class="btn" href="https://github.com/nvrmr098/Siege_Nexus/releases/latest">Download for Android</a><a class="btn ghost" href="#play">See how it plays</a></div>
+    <div class="stats"><div><b>100</b><span>campaign levels</span></div><div><b>5</b><span>worlds</span></div><div><b>4</b><span>commanders</span></div><div><b>3</b><span>enemy factions</span></div></div>
+  </div>
+  <div class="phone"><video id="vid" autoplay muted loop playsinline poster="img/p1_grass.jpg"><source src="intro.webm" type="video/webm"><source src="intro.mp4" type="video/mp4"></video><button class="sound" id="snd" aria-label="Turn sound on">&#128263;</button></div>
+</div></header>
+
+<style>
+.band{padding:86px 0}
+.band.alt{background:var(--bg2)}
+.kicker{color:var(--gold);font-weight:700;margin-bottom:10px}
+.intro{max-width:44em;color:var(--dim);margin:14px 0 40px;font-size:18px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.step{background:linear-gradient(160deg,rgba(36,52,96,.55),rgba(12,18,36,.7));border:1px solid var(--edge);border-radius:22px;padding:26px}
+.step .n{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-family:'Russo One',system-ui,sans-serif;font-size:20px;color:#2a1600;background:linear-gradient(180deg,#ffe36b,#ffa51f);margin-bottom:16px}
+.step h3{font-size:22px;margin-bottom:8px}
+.step p{margin:0;color:var(--dim)}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="play"><div class="wrap">
+  <div class="kicker">How it plays</div><h2>Drag, stream, capture</h2>
+  <p class="intro">Every building on the map makes troops. Roads connect them. You win when no enemy building is left standing.</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>Open living routes</h3><p>Drag from your building to a connected one and troops stream along the road. Swipe across a route to cut it. Rebuild broken bridges, dig through desert tunnels and watch the ice crack under your army.</p></div>
+    <div class="step"><div class="n">2</div><h3>Lead with your commander</h3><p>Tap the ground to move your hero. Buildings inside the golden aura produce 40% faster and send stronger troops. Call an airstrike, a shield wall, an ice storm or a rally when it matters.</p></div>
+    <div class="step"><div class="n">3</div><h3>Fight the weather</h3><p>Fog hides enemy numbers, blizzards slow your tanks, lightning knocks out towers and night falls over the city. Every level changes its weather during the battle.</p></div>
+  </div>
+</div></section>
+
+<style>
+.worlds{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px}
+.world{flex:0 0 min(78vw,290px);scroll-snap-align:start}
+.world img{width:100%;aspect-ratio:9/20;object-fit:cover;border-radius:26px;border:1px solid var(--edge);box-shadow:0 20px 50px rgba(0,0,0,.5);display:block}
+.world h3{font-size:20px;margin:16px 0 4px}
+.world p{margin:0;color:var(--dim);font-size:15px}
+.world .tag{display:inline-block;font-weight:700;font-size:13px;padding:2px 10px;border-radius:10px;margin-top:8px}
+.nav2{display:flex;gap:10px;margin-top:18px}
+.nav2 button{width:48px;height:48px;border-radius:14px;border:1px solid var(--edge);background:rgba(255,255,255,.06);color:var(--ink);font-size:22px;cursor:pointer}
+</style>
+<section class="band alt" id="worlds"><div class="wrap">
+  <div class="kicker">Five worlds, twenty levels each</div><h2>From green valleys to a burning throne</h2>
+  <p class="intro">Each world adds a new mechanic and a new enemy. Every 10th level is a boss siege against a giant walking Titan Citadel, and every world ends with its faction leader.</p>
+  <div class="worlds" id="wl"></div>
+  <div class="nav2"><button id="prev" aria-label="Previous world">&#8249;</button><button id="next" aria-label="Next world">&#8250;</button></div>
+</div></section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.f{padding:24px;border-radius:20px;background:rgba(255,255,255,.035);border:1px solid var(--edge)}
+.f b{display:block;font-family:'Russo One',system-ui,sans-serif;font-size:19px;margin-bottom:6px}
+.f p{margin:0;color:var(--dim);font-size:15px}
+.f .big{font-family:'Russo One',system-ui,sans-serif;font-size:40px;color:var(--gold);line-height:1;margin-bottom:8px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="features"><div class="wrap">
+  <div class="kicker">What's inside</div><h2>Built like a finished game</h2>
+  <p class="intro">No easy start. Level 1 already puts you against a stronger enemy that holds part of the map.</p>
+  <div class="grid" id="fg"></div>
+</div></section>
+
+<style>
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.shots figure{margin:0}
+.shots img{width:100%;border-radius:24px;border:1px solid var(--edge);box-shadow:0 20px 50px rgba(0,0,0,.5);display:block}
+.shots figcaption{color:var(--dim);font-size:15px;margin-top:10px;text-align:center}
+@media(max-width:700px){.shots{grid-template-columns:minmax(0,1fr)}.shots figure{max-width:330px;margin:0 auto}}
+</style>
+<section class="band alt"><div class="wrap">
+  <div class="kicker">Progression</div><h2>Upgrade, unlock, come back stronger</h2>
+  <p class="intro">Earn gold and gems in every battle. Spend them on permanent upgrades, new commanders, army skins, boosts and supply chests. A Codes section in the shop lets you redeem rewards.</p>
+  <div class="shots">
+    <figure><img src="img/u1_map.jpg" alt="Campaign map with level nodes and stars" loading="lazy"><figcaption>Campaign map with 3-star ratings</figcaption></figure>
+    <figure><img src="img/u3_shop.jpg" alt="Shop with permanent upgrades" loading="lazy"><figcaption>Shop with eight upgrade lines</figcaption></figure>
+    <figure><img src="img/u9_victory.jpg" alt="Victory screen with three stars" loading="lazy"><figcaption>Stars for speed and for losing nothing</figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+.install{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.install ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.install li{counter-increment:s;display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--edge)}
+.install li::before{content:counter(s);flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:'Russo One',system-ui,sans-serif;background:var(--blue);color:#fff}
+.req{color:var(--dim);font-size:15px;margin-top:18px}
+@media(max-width:800px){.install{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="install"><div class="wrap install">
+  <div><div class="kicker">Install</div><h2>Ready in a minute</h2><p class="intro" style="margin-bottom:26px">Siege Nexus is free. Download the APK straight from the latest GitHub release.</p><a class="btn" href="https://github.com/nvrmr098/Siege_Nexus/releases/latest">Download SiegeNexus.apk</a><p class="req">Android 7.0 or newer with WebGL 2. Built for portrait phones like the Samsung Galaxy S24 Ultra. Progress saves on the phone.</p></div>
+  <ol>
+    <li>Open the latest release on your phone and tap SiegeNexus.apk.</li>
+    <li>Open the downloaded file. If Android asks, allow "Install unknown apps" for your browser or My Files.</li>
+    <li>Tap Install, then open Siege Nexus.</li>
+    <li>Tap to start, watch the intro and deploy to level 1.</li>
+  </ol>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--edge);padding:34px 0;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+</style>
+<footer><div class="wrap"><span>Siege Nexus v1.0 · A game by Nevil Maru</span><a href="https://github.com/nvrmr098/Siege_Nexus">Source on GitHub</a></div></footer>
+
+<script>
+{
+  const W = [
+    ['p1_grass', 'Verdant Frontier', 'Grassland', '#3fae4a', 'Hold the green valleys against the Iron Legion. Learn routes, your commander and the weather.'],
+    ['p2_desert', 'Scorchwind Canyon', 'Desert', '#e39a3a', 'Ember raiders move through ancient tunnels. Troops underground are fast and safe from towers.'],
+    ['p3_ice', 'Frostfall Expanse', 'Frozen Lake', '#5ab0e8', 'Thin ice cracks under your routes. Relay troops through your buildings to merge them into elites.'],
+    ['p4_volcano', 'Cinder Throne', 'Volcano', '#d8452a', 'Two factions at once and lava bursts. Buildings you hold long enough evolve on their own.'],
+    ['p5_city', 'Neon Bastion', 'Night City', '#7a4dff', 'All three factions in the dark. Switch your lights off to hide your strength and set ambushes.'],
+  ];
+  const wl = document.getElementById('wl');
+  wl.innerHTML = W.map(w => `<div class="world"><img src="img/${w[0]}.jpg" alt="${w[1]} battlefield" loading="lazy"><h3>${w[1]}</h3><p>${w[4]}</p><span class="tag" style="background:${w[3]}33;color:${w[3]}">${w[2]}</span></div>`).join('');
+  const go = d => { const c = wl.children[0]; wl.scrollBy({ left: d * (c.offsetWidth + 18), behavior: 'smooth' }); };
+  document.getElementById('prev').onclick = () => go(-1); document.getElementById('next').onclick = () => go(1);
+  const F = [
+    ['100', 'Campaign levels', 'Hand-tuned difficulty curve with boss sieges every 10 levels and a faction leader at the end of each world.'],
+    ['7', 'Building types', 'Barracks, watchtowers, tank factories, gold mines, fortresses, artillery and the Titan Citadel.'],
+    ['4', 'Commanders', 'Vanguard Rhea, Warden Kael, Frostbinder Ysolde and Marshal Ignis, each with a battle-changing ability.'],
+    ['3', 'Difficulty levels', 'Medium, Hard and Brutal. Harder settings pay up to 70% more gold.'],
+    ['After 100', 'Nightmare and Endless', 'Replay every level against stronger enemies, or survive random maps that get harder every wave.'],
+    ['Daily', 'Operations and rewards', 'A new battle every day plus a 7-day login streak with growing supply drops.'],
+    ['Ultra', 'Graphics settings', 'Real-time shadows, bloom, reflective water, lava glow, weather particles and a cinematic camera.'],
+    ['8', 'Permanent upgrades', 'Production, strength, defense, tower optics, tank armor, starting army, cooldowns and aura range.'],
+    ['Live', 'Synthesized soundtrack', 'Menu, battle and boss themes, plus a rendered intro video with its own score.'],
+  ];
+  document.getElementById('fg').innerHTML = F.map(f => `<div class="f"><div class="big">${f[0]}</div><b>${f[1]}</b><p>${f[2]}</p></div>`).join('');
+  const v = document.getElementById('vid'), s = document.getElementById('snd');
+  s.onclick = () => { v.muted = !v.muted; s.innerHTML = v.muted ? '&#128263;' : '&#128266;'; if (!v.muted) v.play().catch(() => {}); };
+}
+</script>
+</body>
+</html>
